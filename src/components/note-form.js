@@ -119,7 +119,7 @@ class NoteForm extends HTMLElement {
             <div class="char-count" id="bodyCharCount">0 karakter</div>
         </div>
         <button type="submit" class="submit-btn" id="submitBtn" disabled>
-            <img src="./src/icons/icons-plus.png" alt="plus icon" class="plus-icon"> Tambah Catatan
+            <img src="icons/icons-plus.png" alt="plus icon" class="plus-icon"> Tambah Catatan
         </button>
         </form>
     `;
@@ -179,13 +179,15 @@ class NoteForm extends HTMLElement {
         const title = titleInput.value.trim();
         const body = bodyInput.value.trim();
 
+         console.log('Form submitted:', { title, body });
+         
         if (title.length >= 5 && body.length >= 20) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Menyimpan...';
+
         const newNote = {
-            id: Date.now(),
             title: title,
             body: body,
-            createdAt: new Date().toISOString(),
-            archived: false
         };
 
         this.dispatchEvent(new CustomEvent('note-added', {
@@ -194,12 +196,14 @@ class NoteForm extends HTMLElement {
             composed: true
         }));
 
-        form.reset();
-        titleValidation.textContent = '';
-        bodyValidation.textContent = '';
-        titleCharCount.textContent = '0 karakter';
-        bodyCharCount.textContent = '0 karakter';
-        submitBtn.disabled = true;
+        setTimeout(() => {
+            form.reset();
+            titleValidation.textContent = '';
+            bodyValidation.textContent = '';
+            titleCharCount.textContent = '0 karakter';
+            bodyCharCount.textContent = '0 karakter';
+            submitBtn.textContent = 'Tambah Catatan';
+        }, 1000)
         }
     });
     }

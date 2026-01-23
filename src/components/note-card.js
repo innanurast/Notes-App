@@ -8,6 +8,7 @@ class NoteCard extends HTMLElement {
     }
 
     render() {
+    const noteId = this.getAttribute('note-id') || '';
     const title = this.getAttribute('title') || '';
     const body = this.getAttribute('body') || '';
     const createdAt = this.getAttribute('created-at') || '';
@@ -72,6 +73,19 @@ class NoteCard extends HTMLElement {
             vertical-align: middle;
             margin-right: 5px;
         }
+        .delete-btn {
+          background: #ef4444;
+          color: white;
+          border: none;
+          padding: 6px 12px;
+          border-radius: 6px;
+          font-size: 12px;
+          cursor: pointer;
+          transition: background 0.2s;
+        }
+        .delete-btn:hover {
+          background: #dc2626;
+        }
         </style>
         <div class="note-card">
         <div class="note-header">
@@ -80,12 +94,28 @@ class NoteCard extends HTMLElement {
         <p class="note-body">${body}</p>
         <div class="note-footer">
             <span class="note-date"> 
-                <img src="./src/icons/icons-date.png" alt="date icon" class="date-icon">${formattedDate}
+                <img src="icons/icons-date.png" alt="date icon" class="date-icon">${formattedDate}
             </span>
+            <button class="delete-btn" data-note-id="${noteId}">🗑️</button>
         </div>
         </div>
     `;
     }
+
+    attachEventListeners() {
+    const deleteBtn = this.querySelector('.delete-btn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', (e) => {
+        const noteId = e.target.dataset.noteId;
+        console.log('Delete button clicked for note:', noteId);
+            this.dispatchEvent(new CustomEvent('delete-note,', {
+                detail: {id: noteId},
+                bubbles: true,
+                composed: true
+            }));
+        });
+    }
+  }
 }
 
 customElements.define('note-card', NoteCard);
