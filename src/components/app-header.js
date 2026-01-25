@@ -1,9 +1,9 @@
 class AppHeader extends HTMLElement {
-    connectedCallback() {
+  connectedCallback() {
     this.render();
-    }
+  }
 
-    render() {
+  render() {
     this.innerHTML = `
         <style>
         .header {
@@ -40,7 +40,7 @@ class AppHeader extends HTMLElement {
         </div>
         </div>
     `;
-    }
+  }
 }
 
-customElements.define('app-header', AppHeader);
+customElements.define("app-header", AppHeader);

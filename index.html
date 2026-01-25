@@ -1,24 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🌸 Kawaii Notes</title>
-</head>
-<body>
-  <div class="container">
-    <app-header></app-header>
-    <div class="form-section">
-      <h2>Tambah Catatan Baru</h2>
-      <note-form></note-form>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 Kawaii Notes</title>
+  </head>
+  <body>
+    <div class="container">
+      <app-header></app-header>
+      <div class="form-section">
+        <h2>Tambah Catatan Baru</h2>
+        <note-form></note-form>
+      </div>
 
-    <div id="notesContainer">
-      <h2 style="margin-bottom: 16px; font-size: 24px;">
-        <img src="icons/icons8-notes-32.png" alt="notes icon" class="notes-icon">
-      Daftar Catatan</h2>
-      <div class="notes-grid" id="notesList"></div>
+      <div class="tabs-container">
+        <button class="tab-btn active" data-tab="active" id="activeTab">
+          <img
+            src="icons/icons8-notes-32.png"
+            alt="notes icon"
+            class="notes-icon"
+          />
+          Semua Catatan
+        </button>
+        <button class="tab-btn" data-tab="archived" id="archivedTab">
+          <img
+            src="icons/icons8-archive-48.png"
+            alt="notes icon"
+            class="notes-icon"
+          />
+          Arsip
+        </button>
+      </div>
+
+      <div id="activeNotesContainer" class="notes-container active">
+        <h2 class="section-title">
+          <img
+            src="icons/icons8-notes-32.png"
+            alt="notes icon"
+            class="notes-icon"
+          />
+          Semua Catatan
+        </h2>
+        <div class="notes-grid" id="notesList"></div>
+      </div>
+
+      <div id="archivedNotesContainer" class="notes-container">
+        <h2 class="section-title">
+          <img
+            src="icons/icons8-archive-48.png"
+            alt="notes icon"
+            class="notes-icon"
+          />
+          Catatan Arsip
+        </h2>
+        <div class="notes-grid" id="archivedNotesList"></div>
+      </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>

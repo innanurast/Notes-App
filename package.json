@@ -8,7 +8,10 @@
     "start-dev": "webpack serve --config webpack.dev.js",
     "build": "webpack --config webpack.prod.js"
   },
-  "keywords": ["notes", "web-components"],
+  "keywords": [
+    "notes",
+    "web-components"
+  ],
   "author": "inna",
   "license": "ISC",
   "devDependencies": {
@@ -17,6 +20,7 @@
     "copy-webpack-plugin": "^13.0.1",
     "css-loader": "^7.1.2",
     "html-webpack-plugin": "^5.6.6",
+    "prettier": "3.8.1",
     "style-loader": "^4.0.0",
     "webpack": "^5.104.1",
     "webpack-cli": "^6.0.1",

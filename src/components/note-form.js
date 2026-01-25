@@ -1,10 +1,10 @@
 class NoteForm extends HTMLElement {
-    connectedCallback() {
+  connectedCallback() {
     this.render();
     this.attachEventListeners();
-    }
+  }
 
-    render() {
+  render() {
     this.innerHTML = `
         <style>
         .form-group {
@@ -123,102 +123,103 @@ class NoteForm extends HTMLElement {
         </button>
         </form>
     `;
-    }
+  }
 
-    attachEventListeners() {
-    const form = this.querySelector('#noteForm');
-    const titleInput = this.querySelector('#noteTitle');
-    const bodyInput = this.querySelector('#noteBody');
-    const titleValidation = this.querySelector('#titleValidation');
-    const bodyValidation = this.querySelector('#bodyValidation');
-    const titleCharCount = this.querySelector('#titleCharCount');
-    const bodyCharCount = this.querySelector('#bodyCharCount');
-    const submitBtn = this.querySelector('#submitBtn');
+  attachEventListeners() {
+    const form = this.querySelector("#noteForm");
+    const titleInput = this.querySelector("#noteTitle");
+    const bodyInput = this.querySelector("#noteBody");
+    const titleValidation = this.querySelector("#titleValidation");
+    const bodyValidation = this.querySelector("#bodyValidation");
+    const titleCharCount = this.querySelector("#titleCharCount");
+    const bodyCharCount = this.querySelector("#bodyCharCount");
+    const submitBtn = this.querySelector("#submitBtn");
 
-    titleInput.addEventListener('input', (e) => {
-        const value = e.target.value;
-        const length = value.length;
-        titleCharCount.textContent = `${length} karakter`;
+    titleInput.addEventListener("input", (e) => {
+      const value = e.target.value;
+      const length = value.length;
+      titleCharCount.textContent = `${length} karakter`;
 
-        if (length === 0) {
-        titleValidation.textContent = '';
-        titleValidation.className = 'validation-message';
-        } else if (length < 5) {
+      if (length === 0) {
+        titleValidation.textContent = "";
+        titleValidation.className = "validation-message";
+      } else if (length < 5) {
         titleValidation.textContent = `Judul terlalu pendek (minimal 5 karakter, sekarang ${length})`;
-        titleValidation.className = 'validation-message error';
-        } else {
-        titleValidation.textContent = 'Judul valid';
-        titleValidation.className = 'validation-message success';
-        }
+        titleValidation.className = "validation-message error";
+      } else {
+        titleValidation.textContent = "Judul valid";
+        titleValidation.className = "validation-message success";
+      }
 
-        this.validateForm();
+      this.validateForm();
     });
 
-    bodyInput.addEventListener('input', (e) => {
-        const value = e.target.value;
-        const length = value.length;
-        bodyCharCount.textContent = `${length} karakter`;
+    bodyInput.addEventListener("input", (e) => {
+      const value = e.target.value;
+      const length = value.length;
+      bodyCharCount.textContent = `${length} karakter`;
 
-        if (length === 0) {
-        bodyValidation.textContent = '';
-        bodyValidation.className = 'validation-message';
-        } else if (length < 20) {
+      if (length === 0) {
+        bodyValidation.textContent = "";
+        bodyValidation.className = "validation-message";
+      } else if (length < 20) {
         bodyValidation.textContent = `Isi catatan terlalu pendek (minimal 20 karakter, sekarang ${length})`;
-        bodyValidation.className = 'validation-message error';
-        } else {
-        bodyValidation.textContent = 'Isi catatan valid';
-        bodyValidation.className = 'validation-message success';
-        }
+        bodyValidation.className = "validation-message error";
+      } else {
+        bodyValidation.textContent = "Isi catatan valid";
+        bodyValidation.className = "validation-message success";
+      }
 
-        this.validateForm();
+      this.validateForm();
     });
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        const title = titleInput.value.trim();
-        const body = bodyInput.value.trim();
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-         console.log('Form submitted:', { title, body });
-         
-        if (title.length >= 5 && body.length >= 20) {
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+
+      console.log("Form submitted:", { title, body });
+
+      if (title.length >= 5 && body.length >= 20) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Menyimpan...';
+        submitBtn.textContent = "Menyimpan...";
 
         const newNote = {
-            title: title,
-            body: body,
+          title: title,
+          body: body,
         };
 
-        this.dispatchEvent(new CustomEvent('note-added', {
+        this.dispatchEvent(
+          new CustomEvent("note-added", {
             detail: newNote,
             bubbles: true,
-            composed: true
-        }));
+            composed: true,
+          }),
+        );
 
         setTimeout(() => {
-            form.reset();
-            titleValidation.textContent = '';
-            bodyValidation.textContent = '';
-            titleCharCount.textContent = '0 karakter';
-            bodyCharCount.textContent = '0 karakter';
-            submitBtn.textContent = 'Tambah Catatan';
-        }, 1000)
-        }
+          form.reset();
+          titleValidation.textContent = "";
+          bodyValidation.textContent = "";
+          titleCharCount.textContent = "0 karakter";
+          bodyCharCount.textContent = "0 karakter";
+          submitBtn.textContent = "Tambah Catatan";
+        }, 1000);
+      }
     });
-    }
+  }
 
-    validateForm() {
-    const titleInput = this.querySelector('#noteTitle');
-    const bodyInput = this.querySelector('#noteBody');
-    const submitBtn = this.querySelector('#submitBtn');
+  validateForm() {
+    const titleInput = this.querySelector("#noteTitle");
+    const bodyInput = this.querySelector("#noteBody");
+    const submitBtn = this.querySelector("#submitBtn");
 
     const titleValid = titleInput.value.trim().length >= 5;
     const bodyValid = bodyInput.value.trim().length >= 20;
 
     submitBtn.disabled = !(titleValid && bodyValid);
-    }
+  }
 }
 
-
-customElements.define('note-form', NoteForm);
+customElements.define("note-form", NoteForm);

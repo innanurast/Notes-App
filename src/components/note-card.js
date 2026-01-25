@@ -1,22 +1,25 @@
 class NoteCard extends HTMLElement {
-    static get observedAttributes() {
-    return ['note-id', 'title', 'body', 'created-at'];
-    }
+  static get observedAttributes() {
+    return ["note-id", "title", "body", "created-at", "is-archived"];
+  }
 
-    connectedCallback() {
+  connectedCallback() {
     this.render();
-    }
+    setTimeout(() => this.attachEventListeners(), 0);
+  }
 
-    render() {
-    const noteId = this.getAttribute('note-id') || '';
-    const title = this.getAttribute('title') || '';
-    const body = this.getAttribute('body') || '';
-    const createdAt = this.getAttribute('created-at') || '';
+  render() {
+    const noteId = this.getAttribute("note-id") || "";
+    const title = this.getAttribute("title") || "";
+    const body = this.getAttribute("body") || "";
+    const createdAt = this.getAttribute("created-at") || "";
+    const isArchived = this.getAttribute("is-archived") === "true";
+
     const date = new Date(createdAt);
-    const formattedDate = date.toLocaleDateString('id-ID', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+    const formattedDate = date.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
     });
 
     this.innerHTML = `
@@ -73,11 +76,16 @@ class NoteCard extends HTMLElement {
             vertical-align: middle;
             margin-right: 5px;
         }
+         .card-icon {
+            width: 15px;
+            height: 15px;
+            vertical-align: middle;
+        }
         .delete-btn {
           background: #ef4444;
           color: white;
           border: none;
-          padding: 6px 12px;
+          padding: 3px 3px;
           border-radius: 6px;
           font-size: 12px;
           cursor: pointer;
@@ -85,6 +93,27 @@ class NoteCard extends HTMLElement {
         }
         .delete-btn:hover {
           background: #dc2626;
+        }
+        .archive-btn, .unarchive-btn {
+          background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+          color: white;
+          border: none;
+          padding: 3px 3px;
+          border-radius: 8px;
+          font-size: 12px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          font-weight: 600;
+        }
+        .archive-btn:hover {
+          background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+          transform: scale(1.05);
+        }
+        .unarchive-btn {
+          background: linear-gradient(135deg, #70bfff 0%, #667eea 100%);
+        }
+        .unarchive-btn:hover {
+          background: linear-gradient(135deg, #70bfff 0%, #3556ea 100%);
         }
         </style>
         <div class="note-card">
@@ -96,26 +125,59 @@ class NoteCard extends HTMLElement {
             <span class="note-date"> 
                 <img src="icons/icons-date.png" alt="date icon" class="date-icon">${formattedDate}
             </span>
-            <button class="delete-btn" data-note-id="${noteId}">🗑️</button>
+            <div class="note-actions">
+                ${
+                  isArchived
+                    ? `<button class="unarchive-btn" data-id="${noteId}">
+                    <img src="icons/icons8-undo-30.png" alt="undo icon" class="card-icon"></button>`
+                    : `<button class="archive-btn" data-id="${noteId}">
+                     <img src="icons/icons8-archive-48.png" alt="arsip icon" class="card-icon"></button>`
+                }
+                <button class="delete-btn" data-id="${noteId}">
+                <img src="icons/icons8-delete-30.png" alt="delete icon" class="card-icon">
+                </button>
+            </div>
         </div>
-        </div>
+    </div>
     `;
-    }
+  }
 
-    attachEventListeners() {
-    const deleteBtn = this.querySelector('.delete-btn');
-    if (deleteBtn) {
-        deleteBtn.addEventListener('click', (e) => {
-        const noteId = e.target.dataset.noteId;
-        console.log('Delete button clicked for note:', noteId);
-            this.dispatchEvent(new CustomEvent('delete-note,', {
-                detail: {id: noteId},
-                bubbles: true,
-                composed: true
-            }));
-        });
-    }
+  attachEventListeners() {
+    const deleteBtn = this.querySelector(".delete-btn");
+    const archiveBtn = this.querySelector(".archive-btn");
+    const unarchiveBtn = this.querySelector(".unarchive-btn");
+
+    // Helper function untuk attach listener
+    const attachListener = (btn, eventName, label) => {
+      if (!btn) return;
+
+      const newBtn = btn.cloneNode(true);
+      btn.replaceWith(newBtn);
+
+      newBtn.addEventListener("click", () => {
+        const noteId =
+          newBtn.getAttribute("data-id") || this.getAttribute("note-id");
+
+        console.log(`${label} clicked, ID:`, noteId);
+
+        if (noteId) {
+          this.dispatchEvent(
+            new CustomEvent(eventName, {
+              detail: { id: noteId },
+              bubbles: true,
+              composed: true,
+            }),
+          );
+        } else {
+          console.error(`${label}: No ID found`);
+        }
+      });
+    };
+
+    attachListener(deleteBtn, "note-deleted", "Delete");
+    attachListener(archiveBtn, "note-archived", "Archive");
+    attachListener(unarchiveBtn, "note-unarchived", "Unarchive");
   }
 }
 
-customElements.define('note-card', NoteCard);
+customElements.define("note-card", NoteCard);
